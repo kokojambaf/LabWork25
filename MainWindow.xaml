@@ -1,0 +1,57 @@
+<Window x:Class="LabWork25.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Расписание кинотеатра - экспорт в CSV"
+        Height="220" Width="480">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <TextBlock Grid.Row="0" Grid.Column="0"
+                   VerticalAlignment="Center"
+                   Margin="0,0,8,8"
+                   Text="Дата:"/>
+        <DatePicker Grid.Row="0" Grid.Column="1"
+                    SelectedDate="{Binding SelectedDate}"
+                    Margin="0,0,0,8"/>
+
+        <TextBlock Grid.Row="1" Grid.Column="0"
+                   VerticalAlignment="Center"
+                   Margin="0,0,8,8"
+                   Text="Кинотеатр:"/>
+        <ComboBox Grid.Row="1" Grid.Column="1"
+                  ItemsSource="{Binding Cinemas}"
+                  SelectedItem="{Binding SelectedCinema}"
+                  Margin="0,0,0,8"/>
+
+        <StackPanel Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2"
+                    Orientation="Vertical"
+                    HorizontalAlignment="Center">
+            <Button Content="Сохранить расписание в CSV (выбранный кинотеатр)"
+                    Margin="0,0,0,4"
+                    Padding="16,4"
+                    Click="OnSaveCsvClick"/>
+            <Button Content="Сохранить расписание в XLSX (выбранный кинотеатр)"
+                    Margin="0,0,0,4"
+                    Padding="16,4"
+                    Click="OnSaveXlsxCinemaClick"/>
+            <Button Content="Сохранить расписание в HTML (выбранный кинотеатр)"
+                    Margin="0,0,0,8"
+                    Padding="16,4"
+                    Click="OnSaveHtmlCinemaClick"/>
+            <Button Content="Сохранить расписание в XLSX (все кинотеатры)"
+                    Padding="16,4"
+                    Click="OnSaveXlsxAllCinemasClick"/>
+        </StackPanel>
+    </Grid>
+</Window>
+
+
